@@ -98,3 +98,5 @@ archive.zip
 PostgreSQL.txt
 memory/test_credentials.md
 auth_testing.md
+test_reports/
+test_result.md

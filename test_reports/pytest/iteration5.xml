@@ -1,1 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="5.276" timestamp="2026-09-18T11:39:33.478251+00:00" hostname="agent-env-d7aeaefa-5bdd-4ed0-8954-670d3a94e0b9"><testcase classname="tests.test_audit_rbac" name="test_full_audit_rbac_flow" time="4.823" /></testsuite></testsuites>
