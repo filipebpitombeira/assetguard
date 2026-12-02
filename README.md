@@ -4,6 +4,10 @@ Sistema web de gestão de ativos de TI: inventário de equipamentos, garantias, 
 
 Feito para equipes de TI que hoje controlam esses dados em planilhas e precisam saber, a qualquer momento, quais equipamentos têm garantia vencendo, quanto se gastou em manutenção e quem alterou cada registro.
 
+![Visão geral do AssetGuard](docs/screenshots/02-dashboard.png)
+
+> As telas usam dados fictícios de demonstração.
+
 ## Funcionalidades
 
 - **Inventário de equipamentos** com patrimônio, tipo, marca e modelo, número de série, data de compra e status. Importação em lote por CSV.
@@ -14,6 +18,26 @@ Feito para equipes de TI que hoje controlam esses dados em planilhas e precisam 
 - **Controle de acesso por perfil** (Administrador, Gestor, Técnico e Consulta), com permissões aplicadas na API: sem permissão, a resposta é 403.
 - **Edição justificada e auditoria:** toda edição de equipamento, garantia ou manutenção exige uma justificativa e grava um registro com autor, data e o antes/depois. O Administrador consulta esses registros numa tela própria, com filtros e comparação visual.
 - **Gestão de usuários** com permissões individuais, ativação, redefinição de senha e troca de senha pelo próprio usuário.
+
+## Telas
+
+| Login | Equipamentos |
+|---|---|
+| ![Login](docs/screenshots/01-login.png) | ![Equipamentos](docs/screenshots/03-equipamentos.png) |
+
+| Garantias | Manutenções |
+|---|---|
+| ![Garantias](docs/screenshots/04-garantias.png) | ![Manutenções](docs/screenshots/05-manutencoes.png) |
+
+| Relatório de manutenções | Trilha de auditoria |
+|---|---|
+| ![Relatório de manutenções](docs/screenshots/06-relatorio-manutencoes.png) | ![Auditoria](docs/screenshots/09-auditoria.png) |
+
+| Empresas | Usuários e permissões |
+|---|---|
+| ![Empresas](docs/screenshots/07-empresas.png) | ![Usuários](docs/screenshots/08-usuarios.png) |
+
+<p align="center"><img src="docs/screenshots/10-mobile.png" alt="Visão geral no celular" width="300"></p>
 
 ## Tecnologias
 
