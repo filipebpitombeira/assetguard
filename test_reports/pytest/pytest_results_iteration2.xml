@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="1.629" timestamp="2026-09-18T09:58:15.318308+00:00" hostname="agent-env-d7aeaefa-5bdd-4ed0-8954-670d3a94e0b9"><testcase classname="tests.backend_test" name="test_auth_dashboard_and_equipment_crud" time="0.360"><failure message="AssertionError: assert ('admin@empresa.local' == 'admin@empresa.local'&#10;  &#10;    admin@empresa.local and 'Administrador' == 'admin'&#10;  &#10;  - admin&#10;  + Administrador)">def test_auth_dashboard_and_equipment_crud():
+        session = requests.Session()
+        login = session.post(f"{BASE_URL}/api/auth/login", json=CREDS, timeout=15)
+        assert login.status_code == 200, login.text
+        payload = login.json()
+&gt;       assert payload["email"] == CREDS["email"] and payload["role"] == "admin"
+E       AssertionError: assert ('admin@empresa.local' == 'admin@empresa.local'
+E         
+E           admin@empresa.local and 'Administrador' == 'admin'
+E         
+E         - admin
+E         + Administrador)
+
+backend/tests/backend_test.py:14: AssertionError</failure></testcase><testcase classname="tests.backend_test" name="test_invalid_login_and_csv_import" time="0.732"><failure message="assert (200 == 200 and 0 &gt;= 1)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">def test_invalid_login_and_csv_import():
+        bad = requests.post(f"{BASE_URL}/api/auth/login", json={"email": "admin@empresa.local", "password": "wrong"}, timeout=15)
+        assert bad.status_code == 401 and "senha" in bad.text.lower()
+        session = requests.Session()
+        login = session.post(f"{BASE_URL}/api/auth/login", json=CREDS, timeout=15)
+        assert login.status_code == 200
+        csv_data = "patrimony_id,type,brand_model,serial_number,purchase_date,status\nTEST_csv_001,Notebook,CSV Model,CSV-SERIAL,2026-01-01,Disponível\n"
+        imported = session.post(f"{BASE_URL}/api/equipment/import", files={"file": ("items.csv", io.BytesIO(csv_data.encode()), "text/csv")}, timeout=15)
+&gt;       assert imported.status_code == 200 and imported.json()["created"] &gt;= 1
+E       assert (200 == 200 and 0 &gt;= 1)
+E        +  where 200 = &lt;Response [200]&gt;.status_code
+
+backend/tests/backend_test.py:38: AssertionError</failure></testcase></testsuite></testsuites>

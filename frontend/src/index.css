@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--ink:#172033;--muted:#718096;--line:#e4e9f0;--blue:#2563eb;--bg:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope, sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-1.2px}h2{font-size:16px;letter-spacing:-.2px}.mono{font-family:'DM Mono',monospace}.muted{color:var(--muted);font-size:13px;margin-top:7px}.eyebrow{color:#8090a6;font-size:10px;letter-spacing:1.7px;font-weight:800}

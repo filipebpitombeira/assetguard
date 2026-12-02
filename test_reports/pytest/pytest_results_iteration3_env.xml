@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="1.669" timestamp="2026-09-18T09:58:46.482684+00:00" hostname="agent-env-d7aeaefa-5bdd-4ed0-8954-670d3a94e0b9"><testcase classname="tests.backend_test" name="test_auth_dashboard_and_equipment_crud" time="0.372"><failure message="AssertionError: assert ('admin@empresa.local' == 'admin@empresa.local'&#10;  &#10;    admin@empresa.local and 'Administrador' == 'admin'&#10;  &#10;  - admin&#10;  + Administrador)">backend/tests/backend_test.py:14: in test_auth_dashboard_and_equipment_crud
+    assert payload["email"] == CREDS["email"] and payload["role"] == "admin"
+E   AssertionError: assert ('admin@empresa.local' == 'admin@empresa.local'
+E     
+E       admin@empresa.local and 'Administrador' == 'admin'
+E     
+E     - admin
+E     + Administrador)</failure></testcase><testcase classname="tests.backend_test" name="test_invalid_login_and_csv_import" time="0.760"><failure message="assert (200 == 200 and 0 &gt;= 1)&#10; +  where 200 = &lt;Response [200]&gt;.status_code">backend/tests/backend_test.py:38: in test_invalid_login_and_csv_import
+    assert imported.status_code == 200 and imported.json()["created"] &gt;= 1
+E   assert (200 == 200 and 0 &gt;= 1)
+E    +  where 200 = &lt;Response [200]&gt;.status_code</failure></testcase></testsuite></testsuites>

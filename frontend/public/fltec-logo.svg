@@ -1,0 +1,43 @@
+<svg width="740" height="260" viewBox="0 0 740 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2E5C"/>
+      <stop offset="1" stop-color="#1E5FB7"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F9C74F"/>
+      <stop offset="1" stop-color="#F5A623"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(0,10)">
+    <g transform="translate(430,30)">
+      <path d="M30 42C30 20.461 47.461 3 69 3H136C194.57 3 242 50.43 242 109C242 167.57 194.57 215 136 215H69C47.461 215 30 197.539 30 176V42Z" fill="url(#blueGrad)" stroke="#F3F7FB" stroke-width="10"/>
+      <path d="M143 62C143 42.118 159.118 26 179 26H208C227.882 26 244 42.118 244 62V145C244 164.882 227.882 181 208 181H179C159.118 181 143 164.882 143 145V62Z" fill="#F3F7FB" opacity="0.1"/>
+      <circle cx="122" cy="109" r="62" fill="url(#blueGrad)" stroke="#F3F7FB" stroke-width="10"/>
+      <circle cx="122" cy="109" r="32" fill="#F3F7FB" opacity="0.2"/>
+      <path d="M122 98L147 109L122 120L136 146L95 118L114 109L95 96L136 74L122 98Z" fill="#F3F7FB" opacity="0.9"/>
+      <circle cx="194" cy="109" r="19" fill="#3BD27A" stroke="#F3F7FB" stroke-width="8"/>
+      <circle cx="194" cy="109" r="8" fill="#F3F7FB"/>
+    </g>
+
+    <g transform="translate(0,30)">
+      <path d="M54 144L192 36H258L120 144H54Z" fill="#F3F7FB"/>
+      <path d="M109 62L207 146H142L46 62H109Z" fill="#0F2E5C" opacity="0.18"/>
+      <path d="M62 136L224 20H421L258 136H62Z" fill="#F7F9FC" stroke="#0F2E5C" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M272 24L468 136H355L160 24H272Z" fill="#F7F9FC" stroke="#0F2E5C" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M394 20L590 136H513L319 20H394Z" fill="#F7F9FC" stroke="#0F2E5C" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M515 20L622 120H547L444 20H515Z" fill="#F7F9FC" stroke="#0F2E5C" stroke-width="10" stroke-linejoin="round"/>
+
+      <g fill="#F7F9FC" stroke="#0F2E5C" stroke-width="10" stroke-linejoin="round">
+        <path d="M34 152H184L170 168H48L34 152Z"/>
+        <path d="M187 152H262L252 168H197L187 152Z"/>
+      </g>
+
+      <g transform="translate(468,15)">
+        <path d="M95 80L135 0L167 0L124 84H177L70 172L94 110H41L95 80Z" fill="url(#boltGrad)"/>
+        <path d="M84 86L119 13L151 13L113 88H157L54 177L76 108H36L84 86Z" fill="#F7F9FC" opacity="0.18"/>
+      </g>
+    </g>
+  </g>
+</svg>

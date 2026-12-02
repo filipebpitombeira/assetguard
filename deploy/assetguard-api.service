@@ -1,0 +1,18 @@
+[Unit]
+Description=AssetGuard FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=assetguard
+Group=assetguard
+WorkingDirectory=/var/www/assetguard/backend
+EnvironmentFile=/var/www/assetguard/backend/.env
+ExecStart=/var/www/assetguard/backend/.venv/bin/uvicorn server:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

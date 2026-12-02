@@ -1,0 +1,174 @@
+{
+  "project_info": {
+    "name": "AssetGuard - Gestão de Ativos de TI",
+    "version": "2.4.0",
+    "theme": "Light Theme",
+    "author_credits": "Desenvolvido por Filipe Pitombeira · FLTEC"
+  },
+  "typography": {
+    "primary_font": "Manrope, sans-serif",
+    "monospace_font": "DM Mono, monospace",
+    "headings": {
+      "h1": "text-2xl font-bold tracking-tight text-slate-900",
+      "h2": "text-xl font-semibold tracking-tight text-slate-800",
+      "h3": "text-lg font-medium text-slate-800",
+      "eyebrow": "text-xs font-semibold tracking-wider text-blue-600 uppercase"
+    },
+    "body": {
+      "default": "text-sm text-slate-600 font-normal leading-relaxed",
+      "small": "text-xs text-slate-500 font-normal",
+      "code_diff": "font-mono text-xs leading-5"
+    }
+  },
+  "colors": {
+    "primary": "#2563eb",
+    "primary_hover": "#1d4ed8",
+    "primary_light": "#eff6ff",
+    "sidebar_bg": "#111a2a",
+    "sidebar_text": "#94a3b8",
+    "sidebar_active": "#38bdf8",
+    "app_bg": "#f5f7fb",
+    "card_bg": "#ffffff",
+    "border_color": "#e4e9f0",
+    "text_dark": "#0f172a",
+    "text_muted": "#64748b",
+    "status": {
+      "success_bg": "#f0fdf4",
+      "success_text": "#166534",
+      "success_border": "#bbf7d0",
+      "warning_bg": "#fffbeb",
+      "warning_text": "#92400e",
+      "warning_border": "#fde68a",
+      "danger_bg": "#fef2f2",
+      "danger_text": "#991b1b",
+      "danger_border": "#fecaca",
+      "info_bg": "#eff6ff",
+      "info_text": "#1e40af",
+      "info_border": "#bfdbfe"
+    }
+  },
+  "blueprints": {
+    "permission_and_edit_button": {
+      "permission_key": "edit_records",
+      "description": "Botão de edição de ativos, garantias e manutenções visível estritamente para usuários com a permissão edit_records.",
+      "ui_pattern": {
+        "button_style": "variant='outline' size='sm' class='h-8 px-2.5 text-xs font-medium border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/50 transition-colors duration-150 inline-flex items-center gap-1.5'",
+        "icon": "Pencil (Lucide React, size 14)",
+        "fallback": "Quando o usuário não possui a permissão 'edit_records', o botão é omitido da tabela/interface (sem renderizar no DOM) e as rotas de edição retornam HTTP 403 no backend.",
+        "test_id": "edit-record-button"
+      }
+    },
+    "justification_modal": {
+      "architecture": "Modal de Confirmação Prévia (Duas Etapas) ou Dialog com Seção Destaque",
+      "recommended_flow": "Ao clicar no botão de Editar, abre primeiramente o Dialog 'Justificativa de Alteração'. Após preencher o campo obrigatório e confirmar, abre o formulário completo de edição pré-preenchido mantendo a justificativa anexada ao submit final.",
+      "dialog_blueprint": {
+        "backdrop": "bg-slate-900/40 backdrop-blur-sm transition-opacity duration-200",
+        "container": "max-w-md w-full rounded-xl bg-white p-6 shadow-xl border border-slate-100 space-y-5",
+        "header": {
+          "title": "text-lg font-semibold text-slate-900 flex items-center gap-2",
+          "icon": "FileText (Lucide, text-blue-600)",
+          "subtitle": "text-xs text-slate-500 mt-1 leading-normal"
+        },
+        "banner_alert": "bg-amber-50/80 border border-amber-200/60 rounded-lg p-3 text-xs text-amber-800 leading-snug flex gap-2.5 items-start",
+        "textarea_field": {
+          "label": "Motivo / Justificativa da Alteração *",
+          "placeholder": "Descreva o motivo da edição (ex: Atualização de patrimônio, correção de numeração de série, troca de responsável)...",
+          "min_length": 10,
+          "class": "w-full min-h-[100px] p-3 rounded-lg border border-slate-200 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all resize-none text-slate-800 placeholder:text-slate-400 font-sans"
+        },
+        "footer_actions": {
+          "cancel": "Button variant='ghost' size='sm' data-testid='justification-cancel-btn'",
+          "confirm": "Button variant='default' size='sm' className='bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-sm' data-testid='justification-submit-btn'"
+        }
+      }
+    },
+    "audit_screen": {
+      "route": "/auditoria",
+      "access_role": "admin",
+      "sidebar_item": {
+        "label": "Trilha de Auditoria",
+        "icon": "ShieldCheck",
+        "visibility": "Apenas Administradores (role === 'admin')",
+        "test_id": "sidebar-nav-audit"
+      },
+      "header_section": {
+        "title": "Trilha de Auditoria de Ativos",
+        "eyebrow": "Histórico & Conformidade",
+        "subtitle": "Registro imutável de todas as modificações, criações e exclusões no AssetGuard"
+      },
+      "filter_bar": {
+        "container": "bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end",
+        "filters": [
+          {
+            "id": "entity-filter",
+            "type": "Select",
+            "label": "Entidade",
+            "options": ["Todas as Entidades", "Equipamentos", "Garantias", "Manutenções"],
+            "test_id": "audit-filter-entity"
+          },
+          {
+            "id": "user-filter",
+            "type": "Select",
+            "label": "Usuário",
+            "options": ["Todos os Usuários", "Lista dinâmica do backend"],
+            "test_id": "audit-filter-user"
+          },
+          {
+            "id": "date-range-filter",
+            "type": "Date Range / Input",
+            "label": "Período (Início - Fim)",
+            "test_id": "audit-filter-date"
+          },
+          {
+            "id": "actions",
+            "type": "Button",
+            "label": "Limpar Filtros",
+            "test_id": "audit-filter-clear-btn"
+          }
+        ]
+      },
+      "table_structure": {
+        "container": "bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden",
+        "columns": [
+          {"name": "Data / Hora", "width": "w-44", "style": "font-mono text-xs text-slate-600"},
+          {"name": "Usuário", "width": "w-52", "style": "flex items-center gap-2 text-sm font-medium text-slate-800"},
+          {"name": "Ação", "width": "w-32", "style": "badge representation (EDICAO, CRIACAO, EXCLUSAO)"},
+          {"name": "Entidade", "width": "w-36", "style": "badge with icon (Equipamento, Garantia, Manutenção)"},
+          {"name": "ID Reg.", "width": "w-28", "style": "font-mono text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded"},
+          {"name": "Justificativa", "width": "w-auto", "style": "text-xs text-slate-600 truncate max-w-xs"},
+          {"name": "Detalhes", "width": "w-24 text-right", "style": "Button to expand diff modal"}
+        ]
+      },
+      "diff_modal": {
+        "title": "Comparativo de Alterações (Diff Visual)",
+        "layout": "Grid com duas colunas comparativas (Antes vs Depois) com tipografia DM Mono",
+        "styles": {
+          "removed": "bg-red-50 text-red-800 border-red-200 line-through font-mono text-xs p-2 rounded",
+          "added": "bg-emerald-50 text-emerald-800 border-emerald-200 font-mono text-xs p-2 rounded",
+          "unchanged": "bg-slate-50 text-slate-600 font-mono text-xs p-2 rounded opacity-75"
+        },
+        "test_id": "audit-diff-dialog"
+      },
+      "pagination": {
+        "container": "flex items-center justify-between px-6 py-4 border-t border-slate-100 bg-slate-50/50 text-xs text-slate-500",
+        "page_size": 20,
+        "controls": "Anterior, Próximo, Indicador 'Página X de Y'",
+        "test_ids": {
+          "prev_btn": "audit-pagination-prev",
+          "next_btn": "audit-pagination-next",
+          "info": "audit-pagination-info"
+        }
+      }
+    },
+    "footer_credits": {
+      "text": "Desenvolvido por Filipe Pitombeira · FLTEC",
+      "placement": "Rodapé da Sidebar Esquerda (#111a2a) e Rodapé do Painel Principal",
+      "style": "text-[11px] font-medium text-slate-400/80 tracking-wide text-center py-3 border-t border-slate-800/60"
+    }
+  },
+  "general_ui_ux_guidelines": {
+    "testability": "Todos os elementos interativos, formulários, botões, modais e mensagens de auditoria DEVEM ter o atributo data-testid configurado em kebab-case.",
+    "accessibility": "Teclas de atalho (Esc para fechar modais), estados de focus com ring azul #2563eb, contraste mínimo WCAG AA.",
+    "responsiveness": "Grids responsivos de colunas flexíveis, tabelas com scroll horizontal em telas menores que 1024px."
+  }
+}
